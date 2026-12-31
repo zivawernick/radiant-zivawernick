@@ -12,7 +12,7 @@ import TechAvatar from '@components/TechAvatar.astro'
   <Hero />
 
   <section id="about">
-    <ContentMedia imgSrc="/headshot.webp">
+    <ContentMedia imgSrc="/headshot.webp" imgAlt="Ziva Wernick smiling in front of a stone wall">
       <Heading level="h2">About Ziva Wernick</Heading>
       <p class="text-2xl">
         I'm a Software Developer with 5 years of experience building systems that matter. Currently at The Jaffa
@@ -26,7 +26,11 @@ import TechAvatar from '@components/TechAvatar.astro'
       </p>
     </ContentMedia>
 
-    <ContentMedia imgSrc="/laptop.webp" reverseImg={true}>
+    <ContentMedia
+      imgSrc="/laptop.webp"
+      imgAlt="Laptop showing a photo of the Hebrew Ahava (love) sculpture at sunset"
+      reverseImg={true}
+    >
       <p class="text-2xl">
         In 2019, I made Aliyah to Israel and have since navigated a new language, culture, and systems while building
         my career in tech. As a neurodivergent developer, imagination is my superpower; it fuels creative problem

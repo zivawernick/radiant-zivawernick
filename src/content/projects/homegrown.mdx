@@ -7,6 +7,7 @@ tags: ['E-commerce', 'Sustainability', 'React', 'Community', 'Local Food']
 order: 3
 thumbnail: '../../assets/images/projects/homegrown/homegrown-animation.gif'
 heroBanner: '../../assets/images/projects/homegrown/homegrown-logo.webp'
+heroBannerAlt: "HomeGrown logo: Grow. Nurture. Sell."
 ---
 
 ## Project Overview
@@ -18,9 +19,6 @@ import Gallery from '@components/Gallery.astro'
 import { Image } from 'astro:assets'
 import banner from '../../assets/images/projects/homegrown/homegrown-logo.webp'
 import img1 from '../../assets/images/projects/homegrown/home-grown-solution.webp'
-import img2 from '../../assets/images/projects/placeholders/project-image-2.png'
-import img3 from '../../assets/images/projects/placeholders/project-image-3.png'
-import img4 from '../../assets/images/projects/placeholders/project-image-4.png'
 
 {/*<BreakoutImage src={banner} alt="HomeGrown: Grow. Nurture. Sell." />*/}
 
@@ -36,10 +34,10 @@ Farmers can create profiles to showcase their products and tell their story. Sho
 
 <Gallery 
   items={[
-    { src: img1, alt: "Homegrown Gif of Growing Plant" },
-    { src: img2, alt: "Homegrown Hero Interactive Map" },
-    { src: img3, alt: "Homegrown Hero Product Selection" },
-    { src: img4, alt: "Homegrown Hero Community Impact" }
+    {
+      src: img1,
+      alt: "Four HomeGrown app screens: growth tracker, AI plant diagnostics, marketplace and GardenPal chatbot"
+    }
   ]} 
 />
 

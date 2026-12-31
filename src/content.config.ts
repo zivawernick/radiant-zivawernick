@@ -17,6 +17,7 @@ const projects = defineCollection({
       order: z.number().int().default(999),
       thumbnail: image().optional(),
       heroBanner: image().optional(),
+      heroBannerAlt: z.string().optional(),
     }),
 })
 

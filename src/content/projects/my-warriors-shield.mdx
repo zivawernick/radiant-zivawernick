@@ -7,6 +7,7 @@ tags: ['Breast Cancer Support', 'Community', 'Web Development', 'Resource Hub','
 order: 5
 thumbnail: '../../assets/images/projects/my-warriors-shield/my-warriors-shield.webp'
 heroBanner: '../../assets/images/projects/my-warriors-shield/my-warriors-shield-wide.webp'
+heroBannerAlt: "My Warrior's Shield logo: a navy shield with a line drawing of a flower"
 ---
 
 import BlockQuote from '@components/BlockQuote.astro'
@@ -24,7 +25,10 @@ import img5 from '../../assets/images/projects/my-warriors-shield/my-warriors-sh
 
 My Warrior’s Shield is a team-built hackathon project designed to help supporters of someone going through breast cancer feel more empowered and less helpless. The MVP focused specifically on users ages 13 to 18, giving younger family members practical ways to support their warrior through tasks, mood check-ins, and curated encouragement.
 
-<BreakoutImage src={banner} />
+<BreakoutImage
+  src={banner}
+  alt="My Warrior's Shield home page inviting supporters of someone with breast cancer to sign up for daily tips"
+/>
 
 ## My Role
 
@@ -60,15 +64,15 @@ The project was built to help young caregivers feel informed, useful, and emotio
   items={[
     {
       src: img2,
-      alt: "My Warrior's Shield dashboard view"
+      alt: "My Warrior's Shield sign-up step 1: form asking about the supporter"
     },
     {
       src: img3,
-      alt: "My Warrior's Shield task list"
+      alt: "My Warrior's Shield sign-up step 2: form asking about the breast cancer warrior"
     },
     {
       src: img4,
-      alt: "My Warrior's Shield encouragement page"
+      alt: "My Warrior's Shield dashboard with a daily check-in, recommendations, calendar and mood tracker"
     },
     {
       src: img5,
