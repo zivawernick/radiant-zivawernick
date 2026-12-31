@@ -41,6 +41,7 @@
     "astro": "^7.5.5",
     "astro-compress": "^2.4.0",
     "astro-icon": "^1.1.5",
+    "oxlint": "1.100.0",
     "prettier": "^3.8.1",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-css-order": "^2.2.0",
