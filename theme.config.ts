@@ -83,7 +83,7 @@ export default defineThemeConfig({
     },
     {
       label: 'Email',
-      href: 'mailto:ziva.wernick@gmail.com',
+      href: 'mailto:zwernick.ai@gmail.com',
       icon: 'lucide:mail',
     },
   ],
