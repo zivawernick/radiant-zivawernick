@@ -48,7 +48,8 @@
     "sanitize-html": "^2.17.2",
     "sass": "^1.98.0",
     "svgo": "^4.0.1",
-    "tailwindcss": "^4.2.2"
+    "tailwindcss": "^4.2.2",
+    "vite": "^7.3.8"
   },
   "dependencies": {
     "@astro-community/astro-embed-youtube": "^0.5.10",
