@@ -12,7 +12,7 @@
 
 All components have been reviewed against WCAG 2.2 AA standards. Several critical and minor issues were identified. This document provides step-by-step instructions to remediate each issue.
 
-**Update, 2027-01-01:** every issue from this audit is fixed or no longer applies. The line numbers and code samples below describe the site as it was in April 2026 and are kept as a record. The status was checked by reading the code. The tests under [Testing Recommendations](#testing-recommendations) have no recorded results yet.
+**Update, 2027-01-01:** every issue from this audit is fixed or no longer applies. The line numbers and code samples below describe the site as it was in April 2026 and are kept as a record. The status was checked by reading the code. The site's color pairings were also checked in light and dark mode with the site's own contrast checker (#5, #6, #49). That check does not cover text over the hero photo. The other tests under [Testing Recommendations](#testing-recommendations) have no recorded results yet.
 
 ---
 
@@ -372,7 +372,7 @@ NOTE: Component is used inside a list. Verify parent component has:
 
 ## Testing Recommendations
 
-No results have been recorded for these tests yet. After implementing fixes:
+Color contrast has been checked, except for text over the hero photo. No results have been recorded for the other tests yet. After implementing fixes:
 1. Test with screen readers (NVDA, JAWS, VoiceOver)
 2. Test keyboard navigation only (Tab, Shift+Tab, Enter, Escape)
 3. Run automated tools: axe DevTools, Lighthouse
