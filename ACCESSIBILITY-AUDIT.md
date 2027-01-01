@@ -3,13 +3,16 @@
 **Project**: Radiant Ziva Wernick  
 **Framework**: Astro 5.16.0+  
 **Accessibility Standard**: WCAG 2.2 AA  
-**Audit Date**: 2026-04-07
+**Audit Date**: 2026-04-07  
+**Status last checked**: 2027-01-01, by reading the code in `main` (now on Astro 7)
 
 ---
 
 ## Executive Summary
 
 All components have been reviewed against WCAG 2.2 AA standards. Several critical and minor issues were identified. This document provides step-by-step instructions to remediate each issue.
+
+**Update, 2027-01-01:** every issue from this audit is fixed or no longer applies. The line numbers and code samples below describe the site as it was in April 2026 and are kept as a record. The status was checked by reading the code. The site's color pairings were also checked in light and dark mode with the site's own contrast checker (#5, #6, #49). That check does not cover text over the hero photo. The other tests under [Testing Recommendations](#testing-recommendations) have no recorded results yet.
 
 ---
 
@@ -18,6 +21,8 @@ All components have been reviewed against WCAG 2.2 AA standards. Several critica
 ### 🔴 CRITICAL ISSUES
 
 #### 1. **ColorContrast.astro** - Multiple Accessibility Violations
+
+**Current status**: ✅ Fixed (#5, #6). The component was later reworked, so the lines below no longer match. Still to confirm with a screen reader: score updates are announced.
 
 **Issue 1.1: Inline Script Safety & Keyboard Navigation**
 - **WCAG Criterion**: 2.1.1 Keyboard (Level A), 3.2.1 On Focus (Level A)
@@ -57,6 +62,8 @@ ADD aria-label for context:
 
 #### 2. **Gallery.astro** - Focus Management & Keyboard Accessibility Issues
 
+**Current status**: ✅ Fixed (#7, #8). Focus moves to the close button when the lightbox opens and returns to the gallery item when it closes. The video player has a label.
+
 **Issue 2.1: Missing Focus Trap in Lightbox Dialog**
 - **WCAG Criterion**: 2.4.3 Focus Order (Level A), 2.1.2 No Keyboard Trap (Level A)
 - **Problem**: Lightbox dialog opens but focus is not managed. Users may get trapped or unfocused.
@@ -95,6 +102,8 @@ TO:
 
 #### 3. **Hero.astro** - Multiple Heading Level Issues
 
+**Current status**: ✅ Fixed (#9). The subtitle is a paragraph.
+
 **Issue 3.1: Incorrect Heading Hierarchy**
 - **WCAG Criterion**: 1.3.1 Info and Relationships (Level A)
 - **Problem**: H1 is followed directly by H2, but H2 content (subtitle) should be supporting text, not a second heading
@@ -129,6 +138,8 @@ TO:
 
 #### 4. **PageHeader.astro** - Featured Image Alt Text Issue
 
+**Current status**: ✅ Fixed (#10). Alt text can be set for each page, with a default based on the title.
+
 **Issue 4.1: Missing Alt Text for Featured Image**
 - **WCAG Criterion**: 1.1.1 Non-text Content (Level A)
 - **Problem**: Featured image has empty `alt=""` which is only acceptable for decorative images. If it's meaningful, it needs description.
@@ -162,6 +173,8 @@ TO:
 
 #### 5. **BlockQuote.astro** - Semantic Issues
 
+**Current status**: ✅ No action needed.
+
 **Issue 5.1: Quote Icons Need Semantic Context**
 - **WCAG Criterion**: 1.3.1 Info and Relationships (Level A)
 - **Problem**: Quote icons are marked `aria-hidden="true"` which is correct, but they're inline with content
@@ -171,6 +184,8 @@ TO:
 
 #### 6. **CallToAction.astro** - Button Accessibility
 
+**Current status**: ✅ No action needed.
+
 **Issue 6.1: Icon-Only Button Without Clear Label**
 - **WCAG Criterion**: 4.1.2 Name, Role, Value (Level A)
 - **Problem**: The sparkle icon button may not be clear to screen reader users
@@ -179,6 +194,8 @@ TO:
 ---
 
 #### 7. **Counter.astro** - Semantic HTML Issues
+
+**Current status**: ➖ No longer applies. The component was removed.
 
 **Issue 7.1: Missing Semantic Container**
 - **WCAG Criterion**: 1.3.1 Info and Relationships (Level A)
@@ -199,6 +216,8 @@ TO:
 
 #### 8. **ContentMedia.astro** - Missing Image Alt Text
 
+**Current status**: ✅ Fixed. Alt text is now a required property.
+
 **Issue 8.1: Media Component Images Lack Alt Text**
 - **WCAG Criterion**: 1.1.1 Non-text Content (Level A)
 - **Problem**: The Media component is imported but may not have proper alt text management
@@ -215,6 +234,8 @@ TO:
 ---
 
 #### 10. **Feature.astro** - Icon Accessibility
+
+**Current status**: ✅ No action needed.
 
 **Issue 10.1: Icon Not Fully Accessible**
 - **WCAG Criterion**: 4.1.2 Name, Role, Value (Level A)
@@ -315,6 +336,8 @@ TO:
 
 #### 21. **TechAvatar.astro** - Component Accessibility
 
+**Current status**: ➖ No longer applies. The component no longer uses `<li>`.
+
 **Issue 21.1: List Item Accessibility**
 - **WCAG Criterion**: 1.3.1 Info and Relationships (Level A)
 - **Problem**: Uses `<li>` without parent `<ul>` context. Should add context.
@@ -335,32 +358,21 @@ NOTE: Component is used inside a list. Verify parent component has:
 
 ## Summary Table
 
-| Component | Issue | Severity | Status |
+| Component | Issue | Severity | Status (2027-01-01) |
 |-----------|-------|----------|--------|
-| ColorContrast | Status announcements | 🔴 Critical | Needs fix |
-| Gallery | Focus management | 🔴 Critical | Needs fix |
-| Hero | Heading hierarchy | 🔴 Critical | Needs fix |
-| PageHeader | Image alt text | 🔴 Critical | Needs fix |
-| Counter | Semantic container | 🟡 Medium | Needs fix |
-| TechAvatar | List context | 🟡 Medium | Needs verification |
+| ColorContrast | Status announcements | 🔴 Critical | ✅ Fixed (#5, #6) |
+| Gallery | Focus management | 🔴 Critical | ✅ Fixed (#7, #8) |
+| Hero | Heading hierarchy | 🔴 Critical | ✅ Fixed (#9) |
+| PageHeader | Image alt text | 🔴 Critical | ✅ Fixed (#10) |
+| Counter | Semantic container | 🟡 Medium | ➖ Component removed |
+| TechAvatar | List context | 🟡 Medium | ➖ No longer applies |
 | Others | Various | ✅ Pass | No action |
-
----
-
-## Priority Order for Fixes
-
-1. **ColorContrast.astro** - Add aria-live and aria-label
-2. **Gallery/GalleryLightbox.astro** - Fix focus management
-3. **Hero.astro** - Fix heading hierarchy
-4. **PageHeader.astro** - Add image alt text
-5. **Counter.astro** - Add semantic container
-6. **TechAvatar.astro** - Verify parent list context
 
 ---
 
 ## Testing Recommendations
 
-After implementing fixes:
+Color contrast has been checked, except for text over the hero photo. No results have been recorded for the other tests yet. After implementing fixes:
 1. Test with screen readers (NVDA, JAWS, VoiceOver)
 2. Test keyboard navigation only (Tab, Shift+Tab, Enter, Escape)
 3. Run automated tools: axe DevTools, Lighthouse
